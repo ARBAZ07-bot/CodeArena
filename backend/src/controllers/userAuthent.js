@@ -152,7 +152,9 @@ const deleteProfile = async (req, res) => {
 
 const getProfile = async (req, res) => {
     try {
-        res.status(200).json({ user: req.user });
+        const u = req.user && req.user.toObject ? req.user.toObject() : { ...req.user };
+delete u.password;
+res.status(200).json({ user: u });
     }
     catch (err) {
         res.status(400).send("Error: " + err);
