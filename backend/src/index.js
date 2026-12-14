@@ -31,7 +31,7 @@ app.use("/video",videoRouter);
 const InitalizeConnection = async ()=>{
     try{
 
-        await Promise.all([main(),redisClient.connect()]);
+        await main(); redisClient.connect().then(() => console.log("Redis Connected")).catch((e) => console.log("Redis connect failed:", e.message));
         console.log("DB Connected");
         
         app.listen(process.env.PORT, ()=>{
