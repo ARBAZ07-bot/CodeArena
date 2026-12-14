@@ -21,6 +21,7 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser());
 
+app.get('/health', (req, res) => res.status(200).send('ok'));
 app.use('/user',authRouter);
 app.use('/problem',problemRouter);
 app.use('/submission',submitRouter);
