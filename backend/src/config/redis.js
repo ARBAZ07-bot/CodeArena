@@ -4,11 +4,11 @@ const redisClient = createClient({
     username: 'default',
     password: process.env.REDIS_PASS,
     socket: {
-        host: 'table-scenic-pumice-79617.db.redis.io',
-        port: 14962
+        host: process.env.REDIS_HOST || 'wealthy-sense-pristine-10981.db.redis.io',
+        port: Number(process.env.REDIS_PORT) || 10388
     }
 });
 
-redisClient.on('error', (err) => console.log('Redis Client Error', err));
+redisClient.on('error', (err) => console.log('Redis Client Error:', err.message));
 
 module.exports = redisClient;
